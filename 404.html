@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Thiệp cưới Phương & Tân</title>
+<meta name="claude:search" content="Thiệp cưới online của Phương và Tân, lễ cưới 17/02/2027 tại Trung tâm tiệc cưới Gia Viên. Trang mời cá nhân hóa tên khách theo slug trong đường link, có lời cảm ơn, thông tin hai họ, nút Google Maps và biểu mẫu xác nhận tham dự (RSVP). Nền hồng nhạt, xanh lục đậm, chữ thư pháp, ảnh cưới.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500&family=Lora:wght@400;500&family=Playfair+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="hero">
+  <div class="stage">
+    <img class="photo" src="assets/hero.jpg" alt="Phương &amp; Tân">
+    <div class="shade"></div>
+    <img class="tp" src="assets/monogram-tp.png" alt="TP">
+    <h1 class="tt">Hành trình mới của chúng<br>tôi bắt đầu từ đây</h1>
+    <div class="tt dt">17 . 02 . 2027</div>
+    <a class="hbtn" href="#rsvp" data-go>Xác nhận tham dự</a>
+  </div>
+</header>
+
+<section class="invite">
+ <div class="sn">
+  <div class="eyebrow">Đại diện gia đình của</div>
+  <img class="names" src="assets/names-phuong-tan.png" alt="Phương &amp; Tân">
+  <div class="lead">Thân mời <span id="guest">bạn</span><br>đến tham dự lễ cưới của chúng tôi</div>
+  <div class="row"><span>11:00</span><i></i><span>17 . 02 . 2027</span></div>
+  <div class="tai">tại</div>
+  <div class="venue">Trung tâm tiệc cưới Gia Viên</div>
+  <a class="btn" href="#rsvp" data-go>Xác nhận tham dự</a>
+  <div class="note">Vui lòng xác nhận trước 20 . 01 . 2027.<br>Sự có mặt của <span id="pron">bạn</span> là niềm vui của gia đình chúng tôi.</div>
+  </div>
+ <div class="sn gap1">
+  <div class="thanks-text">Phương và Tân xin chân thành cảm ơn mọi<br>người đã luôn quan tâm, yêu thương và dõi<br>theo suốt thời gian qua. Hành trình 6-7<br>năm của bọn mình giờ đây sẽ bước sang<br>một chương mới. Chúng mình rất hạnh<br>phúc khi được cùng chia sẻ khoảnh khắc ý<br>nghĩa này với mọi người</div>
+ </div>
+ <div class="sn gap2">
+  <div class="h2">Đám cưới tổ chức tại</div>
+  <div class="v2">Trung tâm tiệc cưới Gia Viên<br>Địa điểm số nhà số phường thành phố</div>
+  <div class="dc">Dress code: Formal</div>
+  <a class="map" id="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Trung+t%C3%A2m+ti%E1%BB%87c+c%C6%B0%E1%BB%9Bi+Gia+Vi%C3%AAn" target="_blank" rel="noopener">Xem trên Google Maps</a>
+ </div>
+</section>
+
+<section class="fam">
+  <div class="sa" style="left:0;top:0;width:100%;height:calc(721*var(--u))"></div>
+  <div class="sa" style="left:0;top:calc(743*var(--u));width:100%;height:calc(721*var(--u))"></div>
+  <div class="pk bride" style="left:calc(975*var(--u));top:0;width:calc(945*var(--u));height:calc(721*var(--u))"><img src="assets/family-bride.jpg" alt="Lê Thủy Phương"></div>
+  <div class="t" style="left:0;top:0;width:calc(975*var(--u));height:calc(721*var(--u))">
+    <img class="script" src="assets/name-le-thuy-phuong.png" alt="Lê Thủy Phương" style="position:absolute;left:calc(225*var(--u));top:calc(215*var(--u));width:calc(634*var(--u));height:auto">
+    <h3 style="position:absolute;left:calc(601*var(--u));top:calc(372*var(--u))">Nhà Gái</h3>
+    <p style="position:absolute;left:calc(601*var(--u));top:calc(472*var(--u))">Mẹ: Lê Thị Thủy</p>
+  </div>
+  <div class="pk groom" style="left:0;top:calc(743*var(--u));width:calc(923*var(--u));height:calc(721*var(--u))"><img src="assets/family-groom.jpg" alt="Nguyễn Văn Tân"></div>
+  <div class="t" style="left:calc(923*var(--u));top:calc(743*var(--u));width:calc(997*var(--u));height:calc(721*var(--u))">
+    <img class="script" src="assets/name-nguyen-van-tan.png" alt="Nguyễn Văn Tân" style="position:absolute;left:calc(162*var(--u));top:calc(182*var(--u));width:calc(625*var(--u));height:auto">
+    <h3 style="position:absolute;left:calc(168*var(--u));top:calc(361.5*var(--u))">Nhà Trai:</h3>
+    <p style="position:absolute;left:calc(168*var(--u));top:calc(458*var(--u))">Bố: Nguyễn Văn Mười<br>Mẹ: Nguyễn Thị Bích</p>
+  </div>
+</section>
+
+<section class="rsvp" id="rsvp">
+  <form class="card" id="f" novalidate>
+    <div class="k">RSVP</div>
+    <h2>Xác nhận tham dự</h2>
+    <div class="s">Vui lòng xác nhận trước ngày 20.01.2027.</div>
+    <input id="ho" placeholder="Họ" required>
+    <input id="ten" placeholder="Tên" required>
+    <select id="att" required><option value="">Bạn có tham dự không?</option><option>Có, mình sẽ tham dự</option><option>Rất tiếc, mình không thể tham dự</option></select>
+    <select id="with"><option value="">Bạn có đi cùng người thân không?</option><option>Có</option><option>Không</option></select>
+    <select id="num"><option value="">Số người đi cùng</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+    <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <div class="err" id="err" role="alert" hidden></div>
+    <button class="btn" id="send" type="submit">Gửi xác nhận</button>
+  </form>
+  <div class="thanks" id="ok">Cảm ơn bạn đã xác nhận!<br>Hẹn gặp bạn ngày 17.02.2027.</div>
+</section>
+
+<div aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:0">
+  <i class="star" style="left:calc(118*var(--u));top:calc(4998*var(--u));"></i>
+  <i class="star" style="left:calc(1750*var(--u));top:calc(5912*var(--u));"></i>
+  <i class="star" style="left:calc(59*var(--u));top:calc(6775*var(--u));background:#fdf3c8;"></i>
+  <i class="star" style="left:calc(123*var(--u));top:calc(7050*var(--u));"></i>
+  <i class="dot" style="left:calc(1280*var(--u));top:calc(7391*var(--u))"></i>
+  <i class="dot" style="left:calc(1332*var(--u));top:calc(7396*var(--u))"></i>
+  <i class="dot" style="left:calc(1400*var(--u));top:calc(7402*var(--u))"></i>
+  <i class="dot" style="left:calc(1452*var(--u));top:calc(7390*var(--u))"></i>
+  <i class="dot" style="left:calc(1421*var(--u));top:calc(7427*var(--u))"></i>
+  <i class="dot" style="left:calc(1254*var(--u));top:calc(7463*var(--u))"></i>
+</div>
+
+<script src="config.js"></script>
+<script src="invitation.js"></script>
+</body></html>
