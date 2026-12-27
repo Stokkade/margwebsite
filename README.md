@@ -30,6 +30,14 @@ Optional: set `SECRET` in `Code.gs` and the same value as `rsvpToken` in `config
 
 *Why Apps Script and not the raw Sheets API?* The Sheets REST API needs OAuth / a service-account key, which can't be hidden in a static site. The Apps Script web app is the standard keyless way to let a public page append to a Sheet.
 
+### If nothing shows up in the Sheet
+1. In Apps Script run **`authorize`** once (approve the permissions), then **`testRsvp`** — a row `Khách Thử` should appear in the `RSVP` tab. If it doesn't, the script isn't bound to this Sheet (open it from *Extensions ▸ Apps Script* inside the Sheet).
+2. After any change to `Code.gs`: **Deploy ▸ Manage deployments ▸ ✏️ Edit ▸ Version: New version ▸ Deploy**. The URL stays the same; the old code keeps running until you do this.
+3. Deployment must be *Execute as: Me* and *Who has access: Anyone*. Open the `/exec` URL in a private window — you should see `{"ok":true,"service":"wedding-rsvp"}`.
+4. On the site, open DevTools ▸ Console and submit: the form now shows Google's error text on screen (e.g. `forbidden` = `rsvpToken` doesn't match `SECRET`) and logs details to the console.
+5. Apps Script ▸ **Executions** lists every request that reached the script, with its error.
+6. Hard-refresh the site (Ctrl/Cmd+Shift+R) after pushing — GitHub Pages and browsers cache `config.js`.
+
 ## 3. Personal links
 Guests are identified by a slug. All of these work:
 

@@ -73,14 +73,25 @@
     if (!CFG.rsvpEndpoint) { if (window.console) console.warn('RSVP demo mode: set rsvpEndpoint in config.js', data); return done(); }
     var btn = byId('send'), label = btn.textContent;
     btn.disabled = true; btn.textContent = 'Đang gửi…';
-    fetch(CFG.rsvpEndpoint, {
-      method: 'POST', mode: 'no-cors',                              // Apps Script answers without CORS headers; a resolved fetch = delivered
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(data)
-    }).then(done).catch(function () {
-      btn.disabled = false; btn.textContent = label;
-      showError('Chưa gửi được, vui lòng kiểm tra mạng và thử lại.');
-    });
+    function restore() { btn.disabled = false; btn.textContent = label; }
+    function post(mode) {
+      return fetch(CFG.rsvpEndpoint, { method: 'POST', mode: mode, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+    }
+    post('cors')                                                   // normal request: lets us read Apps Script's answer
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var j = null; try { j = JSON.parse(t); } catch (x) {}
+        if (j && j.ok) return done();
+        if (window.console) console.error('RSVP rejected by Apps Script:', t.slice(0, 300));
+        throw { server: (j && j.error) || 'phản hồi không hợp lệ – kiểm tra quyền truy cập "Anyone" và phiên bản triển khai Apps Script' };
+      })
+      .catch(function (err) {
+        if (err && err.server) { restore(); return showError('Lỗi từ Google Sheets: ' + err.server); }
+        if (window.console) console.warn('Could not read the reply (CORS/network); sending once more without reading it.', err);
+        post('no-cors').then(done).catch(function () {
+          restore(); showError('Chưa gửi được, vui lòng kiểm tra mạng và thử lại.');
+        });
+      });
   }
 
   function init() {

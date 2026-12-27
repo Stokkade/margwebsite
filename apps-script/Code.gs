@@ -91,3 +91,20 @@ function clean_(v) {                       // trim + neutralise spreadsheet form
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
+
+/* ---------- run these once from the Apps Script editor (Run ▸ pick the function) ---------- */
+
+/** Run this FIRST: it triggers Google's permission prompt (a web app can't write to the Sheet until you approve). */
+function authorize() {
+  SpreadsheetApp.getActiveSpreadsheet().getName();
+  LockService.getScriptLock();
+  Logger.log('Authorized ✔  – now Deploy ▸ Manage deployments ▸ Edit ▸ New version.');
+}
+
+/** Simulates a guest submission. Check the "RSVP" tab afterwards (and Executions ▸ Logs). */
+function testRsvp() {
+  var res = doPost({ postData: { contents: JSON.stringify({
+    token: SECRET, slug: 'test-khach', guestName: 'Khách Thử', ho: 'Khách', ten: 'Thử',
+    attending: 'Có, mình sẽ tham dự', withRelatives: 'Có', companions: '1' }) } });
+  Logger.log(res.getContent());   // expect {"ok":true}
+}
